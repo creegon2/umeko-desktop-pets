@@ -1,22 +1,96 @@
 {
   "format": "umeko-desktop-pets-catalog",
-  "version": 1,
+  "version": 2,
+  "repository": {
+    "id": "official",
+    "name": "Umeko 官方皮肤仓库",
+    "englishName": "Umeko Official Skin Repository",
+    "description": "Umeko Desktop 官方统一皮肤仓库，同时托管桌面伴侣（v1 帧动画 / v2 Live2D）与主角色形象包。"
+  },
   "categories": [
     {
-      "id": "animals",
-      "name": "动物"
+      "id": "memes",
+      "name": "网络热梗",
+      "englishName": "Memes"
     },
     {
-      "id": "characters",
-      "name": "人物"
+      "id": "anime",
+      "name": "动漫角色",
+      "englishName": "Anime"
+    },
+    {
+      "id": "animals",
+      "name": "萌宠动物",
+      "englishName": "Animals"
+    },
+    {
+      "id": "original",
+      "name": "原创形象",
+      "englishName": "Original"
+    }
+  ],
+  "collections": [
+    {
+      "id": "internet-memes",
+      "category": "memes",
+      "name": "抽象热梗",
+      "englishName": "Internet Memes"
+    },
+    {
+      "id": "yuexin-meow",
+      "category": "memes",
+      "name": "月薪喵",
+      "englishName": "Yuexin Meow"
+    },
+    {
+      "id": "bang-dream",
+      "category": "anime",
+      "name": "BanG Dream!",
+      "englishName": "BanG Dream!"
+    },
+    {
+      "id": "hyouka",
+      "category": "anime",
+      "name": "冰菓",
+      "englishName": "Hyouka"
+    },
+    {
+      "id": "onimai",
+      "category": "anime",
+      "name": "别当欧尼酱了！",
+      "englishName": "ONIMAI"
+    },
+    {
+      "id": "piapro",
+      "category": "anime",
+      "name": "初音未来",
+      "englishName": "Piapro"
+    },
+    {
+      "id": "cats",
+      "category": "animals",
+      "name": "猫猫",
+      "englishName": "Cats"
+    },
+    {
+      "id": "dogs",
+      "category": "animals",
+      "name": "狗狗",
+      "englishName": "Dogs"
     }
   ],
   "pets": [
     {
       "id": "labrador-retriever",
+      "kind": "pet",
       "name": "拉布拉多",
       "englishName": "Labrador Retriever",
       "category": "animals",
+      "legacyCategory": "animals",
+      "collection": "dogs",
+      "skinFormat": "v1",
+      "format": "frames",
+      "tags": ["狗狗", "拉布拉多", "动物", "萌宠", "dog", "labrador"],
       "version": "1.1.0",
       "description": "奶油黄色短毛、垂耳、棕眼睛，温柔又有精神的拉布拉多。",
       "manifest": "pets/animals/labrador/pet.json",
@@ -28,9 +102,15 @@
     },
     {
       "id": "ragdoll-cat",
+      "kind": "pet",
       "name": "布偶猫",
       "englishName": "Ragdoll Cat",
       "category": "animals",
+      "legacyCategory": "animals",
+      "collection": "cats",
+      "skinFormat": "v1",
+      "format": "frames",
+      "tags": ["猫猫", "布偶猫", "动物", "萌宠", "cat", "ragdoll"],
       "version": "1.1.0",
       "description": "海豹双色、蓝眼睛、白色倒 V 面纹和蓬松长尾，安静陪伴的布偶猫。",
       "manifest": "pets/animals/ragdoll/pet.json",
@@ -42,9 +122,15 @@
     },
     {
       "id": "rottweiler-dog",
+      "kind": "pet",
       "name": "罗威纳",
       "englishName": "Rottweiler",
       "category": "animals",
+      "legacyCategory": "animals",
+      "collection": "dogs",
+      "skinFormat": "v1",
+      "format": "frames",
+      "tags": ["狗狗", "罗威纳", "动物", "萌宠", "dog", "rottweiler"],
       "version": "1.1.0",
       "description": "黑色短毛、棕褐眉点和自然垂耳，沉稳可靠又爱摇尾巴的罗威纳。",
       "manifest": "pets/animals/rottweiler/pet.json",
@@ -56,10 +142,15 @@
     },
     {
       "id": "mutsumi-wakaba",
+      "kind": "pet",
       "name": "若叶睦",
       "englishName": "Mutsumi Wakaba",
-      "category": "characters",
+      "category": "anime",
+      "legacyCategory": "characters",
       "collection": "bang-dream",
+      "skinFormat": "v1",
+      "format": "frames",
+      "tags": ["BanG Dream!", "Ave Mujica", "MyGO", "若叶睦", "睦头人", "吉他手", "动漫"],
       "version": "1.0.1",
       "description": "安静、细腻的 Ave Mujica 吉他手；七段原生视频衍生透明动画，默认睦的日常状态。",
       "manifest": "pets/characters/bang-dream/mutsumi-wakaba/pet.json",
@@ -71,10 +162,15 @@
     },
     {
       "id": "sakiko-togawa",
+      "kind": "pet",
       "name": "丰川祥子",
       "englishName": "Sakiko Togawa",
-      "category": "characters",
+      "category": "anime",
+      "legacyCategory": "characters",
       "collection": "bang-dream",
+      "skinFormat": "v1",
+      "format": "frames",
+      "tags": ["BanG Dream!", "Ave Mujica", "MyGO", "丰川祥子", "大祥老师", "键盘手", "动漫"],
       "version": "1.0.1",
       "description": "端正而坚定的 Ave Mujica 键盘手；七段原生视频衍生透明动画，附祥子的人设与台词。",
       "manifest": "pets/characters/bang-dream/sakiko-togawa/pet.json",
@@ -86,10 +182,15 @@
     },
     {
       "id": "viola",
+      "kind": "pet",
       "name": "薇欧拉",
       "englishName": "Viola",
-      "category": "characters",
+      "category": "anime",
+      "legacyCategory": "characters",
       "collection": "bang-dream",
+      "skinFormat": "v1",
+      "format": "frames",
+      "tags": ["BanG Dream!", "YUME∞MITA", "薇欧拉", "动漫"],
       "version": "1.0.1",
       "description": "《BanG Dream! YUME∞MITA》中笑意柔和、话里藏锋的少女；七段透明动画与专属桌宠人设。",
       "manifest": "pets/characters/bang-dream/viola/pet.json",
@@ -101,10 +202,15 @@
     },
     {
       "id": "eru-chitanda",
+      "kind": "pet",
       "name": "千反田爱瑠",
       "englishName": "Eru Chitanda",
-      "category": "characters",
+      "category": "anime",
+      "legacyCategory": "characters",
       "collection": "hyouka",
+      "skinFormat": "v1",
+      "format": "frames",
+      "tags": ["冰菓", "Hyouka", "古典部", "千反田爱瑠", "我很好奇", "动漫"],
       "version": "1.0.0",
       "description": "温柔有礼、对日常细节充满好奇的古典部成员；七段透明循环动画，附爱瑠的人设与台词。",
       "manifest": "pets/characters/hyouka/eru-chitanda/pet.json",
@@ -116,10 +222,15 @@
     },
     {
       "id": "milk-frog",
+      "kind": "pet",
       "name": "奶蛙",
       "englishName": "Milk Frog",
-      "category": "characters",
+      "category": "memes",
+      "legacyCategory": "characters",
       "collection": "internet-memes",
+      "skinFormat": "v1",
+      "format": "frames",
+      "tags": ["奶蛙", "抽象", "表情包", "网络热梗", "大笑", "meme", "frog"],
       "version": "1.0.0",
       "description": "经典黄身奶蛙，含六种常规动画和一段捧腹大笑的稀有待机。",
       "manifest": "pets/characters/internet-memes/milk-frog/pet.json",
@@ -131,11 +242,15 @@
     },
     {
       "id": "milk-frog-live",
-      "name": "奶蛙",
-      "englishName": "Milk Frog",
-      "category": "characters",
+      "kind": "pet",
+      "name": "奶蛙（Live2D）",
+      "englishName": "Milk Frog (Live2D)",
+      "category": "memes",
+      "legacyCategory": "characters",
       "collection": "internet-memes",
+      "skinFormat": "v2",
       "format": "live2d",
+      "tags": ["奶蛙", "Live2D", "v2", "抽象", "表情包", "网络热梗", "视线追踪", "大笑"],
       "version": "2.0.0",
       "description": "经典黄身严肃大肚奶蛙 Live2D 桌面伴侣，支持视线追踪、一口白牙捧腹大笑、拖拽晃动与表情互动。",
       "manifest": "pets/characters/internet-memes/milk-frog-live/pet.json",
@@ -147,11 +262,15 @@
     },
     {
       "id": "maodie-live",
-      "name": "圆头耄耋",
-      "englishName": "Maodie",
-      "category": "characters",
+      "kind": "pet",
+      "name": "圆头耄耋（Live2D）",
+      "englishName": "Maodie (Live2D)",
+      "category": "memes",
+      "legacyCategory": "characters",
       "collection": "internet-memes",
+      "skinFormat": "v2",
       "format": "live2d",
+      "tags": ["圆头耄耋", "圆头猫爹", "耄耋", "哈气", "Live2D", "v2", "抽象", "猫猫", "网络热梗"],
       "version": "2.0.0",
       "description": "经典写实双足站姿秃头圆头耄耋（圆头猫爹）Live2D 桌面伴侣，还原圆头大黑瞳与真实视频抽帧皱鼻露双犬牙『哈气』表情。",
       "manifest": "pets/characters/internet-memes/maodie-live/pet.json",
@@ -163,10 +282,15 @@
     },
     {
       "id": "mahiro-oyama",
+      "kind": "pet",
       "name": "绪山真寻",
       "englishName": "Mahiro Oyama",
-      "category": "characters",
+      "category": "anime",
+      "legacyCategory": "characters",
       "collection": "onimai",
+      "skinFormat": "v1",
+      "format": "frames",
+      "tags": ["别当欧尼酱了", "ONIMAI", "绪山真寻", "居家服", "动漫"],
       "version": "1.0.0",
       "description": "居家服绪山真寻，含六种常规动画和一个打哈欠的稀有待机。",
       "manifest": "pets/characters/onimai/mahiro-oyama/pet.json",
@@ -178,10 +302,15 @@
     },
     {
       "id": "hatsune-miku",
+      "kind": "pet",
       "name": "初音未来",
       "englishName": "Hatsune Miku",
-      "category": "characters",
+      "category": "anime",
+      "legacyCategory": "characters",
       "collection": "piapro",
+      "skinFormat": "v1",
+      "format": "frames",
+      "tags": ["初音未来", "Miku", "Piapro", "Vocaloid", "动漫"],
       "version": "1.0.0",
       "description": "公式服初音，大头小身的二维桌宠。1.0.0 为已验收的单待机版；其他状态回退显示待机，内嵌原创陪伴人设与台词。",
       "manifest": "pets/characters/piapro/hatsune-miku/pet.json",
@@ -193,10 +322,15 @@
     },
     {
       "id": "yuexin-meow",
+      "kind": "pet",
       "name": "月薪喵",
       "englishName": "Yuexin Meow",
-      "category": "characters",
+      "category": "memes",
+      "legacyCategory": "characters",
       "collection": "yuexin-meow",
+      "skinFormat": "v1",
+      "format": "frames",
+      "tags": ["月薪喵", "表情包", "简笔画", "打工人", "猫猫", "网络热梗"],
       "version": "1.0.0",
       "description": "简笔表情包风格的月薪喵；七段原生视频动作转透明循环动画。",
       "manifest": "pets/characters/yuexin-meow/yuexin-meow/pet.json",
@@ -206,5 +340,6 @@
       "bytes": 24618381,
       "sha256": "81c64e468efaf1d684a59855b904232c39efebbd6822dd1fb3b9c944e77a62ba"
     }
-  ]
+  ],
+  "mainCharacters": []
 }

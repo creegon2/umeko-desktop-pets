@@ -5,7 +5,6 @@ import importlib.util
 import json
 import os
 from pathlib import Path
-import sys
 import tempfile
 import zipfile
 
@@ -27,6 +26,18 @@ if __name__ == "__main__":
     from PySide6.QtGui import QImageReader
     app = QCoreApplication([])
     catalog = json.loads((ROOT / "catalog.json").read_text())
+    assert catalog.get("format") == "umeko-desktop-pets-catalog"
+    assert catalog.get("version") in (1, 2)
+    category_ids = {item["id"] for item in catalog.get("categories", [])}
+    collection_ids = {item["id"] for item in catalog.get("collections", [])}
+    for entry in catalog.get("pets", []):
+        if category_ids:
+            assert entry["category"] in category_ids, (entry["id"], entry["category"])
+        if collection_ids and entry.get("collection"):
+            assert entry["collection"] in collection_ids, (entry["id"], entry["collection"])
+        assert entry.get("skinFormat") in (None, "v1", "v2"), (entry["id"], entry.get("skinFormat"))
+        preview_path = ROOT / entry["preview"]
+        assert preview_path.is_file(), f"Missing preview: {preview_path}"
     report = []
     with tempfile.TemporaryDirectory(prefix="umeko-pet-packs-") as temporary:
         destination = Path(temporary) / "imported"
@@ -38,6 +49,7 @@ if __name__ == "__main__":
             with zipfile.ZipFile(archive) as source:
                 expected = json.loads(source.read('pet.json'))
                 is_live = expected.get('version') == 2 and isinstance(expected.get('live'), dict)
+                assert entry.get("skinFormat", "v2" if is_live else "v1") == ("v2" if is_live else "v1")
                 if is_live:
                     live_names = {expected['live'][k] for k in ('rig', 'atlas', 'hit', 'faces') if expected['live'].get(k)}
                     assert set(source.namelist()) <= {'pet.json', 'LICENSE.txt', *live_names}
@@ -59,7 +71,6 @@ if __name__ == "__main__":
                 continue
             assert set(pack["states"]) == set(expected["states"])
             assert 'idle' in pack['states'] and set(pack['states']) <= set(STATES)
-            # import_pack already fully decodes and checks the host constraints.
             checked = read_pack(destination / pack["id"])
             assert checked.get('persona') == expected.get('persona')
             assert len(checked.get('persona', '')) <= 1000
@@ -76,7 +87,7 @@ if __name__ == "__main__":
                     frame = reader.read()
                     assert not frame.isNull() and frame.hasAlphaChannel()
                     corners = [(0, 0)]
-                    if entry['category'] == 'characters':
+                    if entry.get('legacyCategory', entry['category']) == 'characters':
                         corners += [(frame.width()-1, 0), (0, frame.height()-1), (frame.width()-1, frame.height()-1)]
                     for x, y in corners:
                         assert frame.pixelColor(x, y).alpha() == 0, (entry['id'], filename, x, y)
@@ -91,7 +102,6 @@ if __name__ == "__main__":
                 with zipfile.ZipFile(archive) as source:
                     assert (destination / pack['id'] / filename).read_bytes() == source.read(filename)
                 states[state] = {**checked["images"][filename], "durationMs": duration}
-                # Release the file before TemporaryDirectory cleanup on Windows.
                 del reader
             report.append({"id": pack["id"], "status": "imported", "states": states})
             print("PASS actual Umeko import:", pack["name"], pack["id"])
