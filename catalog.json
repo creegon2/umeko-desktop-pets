@@ -130,6 +130,38 @@
       "sha256": "953a04d5b3bbcd4688409a719ef1c1b6d451e493fe8f7d0b2177d48c3c6f5d18"
     },
     {
+      "id": "milk-frog-live",
+      "name": "奶蛙",
+      "englishName": "Milk Frog",
+      "category": "characters",
+      "collection": "internet-memes",
+      "format": "live2d",
+      "version": "2.0.0",
+      "description": "经典黄身严肃大肚奶蛙 Live2D 桌面伴侣，支持视线追踪、一口白牙捧腹大笑、拖拽晃动与表情互动。",
+      "manifest": "pets/characters/internet-memes/milk-frog-live/pet.json",
+      "preview": "preview/characters/internet-memes/milk-frog-live.png",
+      "animation": "preview/characters/internet-memes/milk-frog-live.png",
+      "download": "dist/characters/internet-memes/umeko-pet-milk-frog-live-2.0.0.zip",
+      "bytes": 706591,
+      "sha256": "47e700e9b5be33e2b19778fd2ca0b57e267dc748ab60c25e4b8cdf7ee2356d06"
+    },
+    {
+      "id": "maodie-live",
+      "name": "圆头耄耋",
+      "englishName": "Maodie",
+      "category": "characters",
+      "collection": "internet-memes",
+      "format": "live2d",
+      "version": "2.0.0",
+      "description": "经典写实双足站姿秃头圆头耄耋（圆头猫爹）Live2D 桌面伴侣，还原圆头大黑瞳与真实视频抽帧皱鼻露双犬牙『哈气』表情。",
+      "manifest": "pets/characters/internet-memes/maodie-live/pet.json",
+      "preview": "preview/characters/internet-memes/maodie-live.png",
+      "animation": "preview/characters/internet-memes/maodie-live.png",
+      "download": "dist/characters/internet-memes/umeko-pet-maodie-live-2.0.0.zip",
+      "bytes": 1120294,
+      "sha256": "5f568cd96fdbaa8b0f023e3cc00553ce2787d4001f465437eaed8618adb0ec3d"
+    },
+    {
       "id": "mahiro-oyama",
       "name": "绪山真寻",
       "englishName": "Mahiro Oyama",

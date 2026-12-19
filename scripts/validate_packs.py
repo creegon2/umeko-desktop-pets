@@ -37,12 +37,26 @@ if __name__ == "__main__":
             assert hashlib.sha256(archive.read_bytes()).hexdigest() == entry["sha256"]
             with zipfile.ZipFile(archive) as source:
                 expected = json.loads(source.read('pet.json'))
-                names = set(expected['states'].values())
-                if expected.get('rareIdle'):
-                    names.add(expected['rareIdle']['image'])
-                assert set(source.namelist()) == {'pet.json', 'LICENSE.txt', *names}
+                is_live = expected.get('version') == 2 and isinstance(expected.get('live'), dict)
+                if is_live:
+                    live_names = {expected['live'][k] for k in ('rig', 'atlas', 'hit', 'faces') if expected['live'].get(k)}
+                    assert set(source.namelist()) <= {'pet.json', 'LICENSE.txt', *live_names}
+                    assert {'pet.json', *live_names} <= set(source.namelist())
+                else:
+                    names = set(expected['states'].values())
+                    if expected.get('rareIdle'):
+                        names.add(expected['rareIdle']['image'])
+                    assert set(source.namelist()) == {'pet.json', 'LICENSE.txt', *names}
             pack = import_pack(archive, destination)
             assert pack["id"] == entry["id"]
+            if is_live:
+                checked = read_pack(destination / pack["id"], check=True)
+                assert checked.get('persona') == expected.get('persona')
+                assert len(checked.get('persona', '')) <= 1000
+                assert checked.get('liveInfo', {}).get('layers', 0) >= 4
+                report.append({"id": pack["id"], "status": "imported", "live": checked["liveInfo"]})
+                print("PASS actual Umeko Live2D import:", pack["name"], pack["id"], f"({checked['liveInfo']['layers']} layers)")
+                continue
             assert set(pack["states"]) == set(expected["states"])
             assert 'idle' in pack['states'] and set(pack['states']) <= set(STATES)
             # import_pack already fully decodes and checks the host constraints.

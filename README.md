@@ -63,8 +63,12 @@ BanG Dream! 人物包 `1.0.1` 将工作状态更新为在实体笔记本电脑�
 | 宠物 | 预览 | 下载 |
 | --- | --- | --- |
 | 奶蛙 / Milk Frog | ![奶蛙](preview/characters/internet-memes/milk-frog.png) | [奶蛙 ZIP](dist/characters/internet-memes/umeko-pet-milk-frog-1.0.0.zip) |
+| 奶蛙（Live2D） / Milk Frog (Live2D) | ![奶蛙 Live2D](preview/characters/internet-memes/milk-frog-live.png) | [奶蛙 Live2D ZIP](dist/characters/internet-memes/umeko-pet-milk-frog-live-2.0.0.zip) |
+| 圆头耄耋（Live2D） / Maodie (Live2D) | ![圆头耄耋 Live2D](preview/characters/internet-memes/maodie-live.png) | [圆头耄耋 Live2D ZIP](dist/characters/internet-memes/umeko-pet-maodie-live-2.0.0.zip) |
 
 奶蛙 `1.0.0` 含六个常规状态和一段捧腹大笑的稀有待机。大笑为 512×512、107 帧、4 秒的透明循环。工作时用有支撑的小桌和实体笔记本，包内含人设和互动台词。[大笑 GIF](pets/characters/internet-memes/milk-frog/idle-rare.gif) · [奶蛙美术目录](art/characters/internet-memes/milk-frog/)
+
+奶蛙 Live2D（`2.0.0`）与圆头耄耋 Live2D（`2.0.0`）采用 Umeko Desktop 2.0 实时交互骨骼格式（`format: umeko-pet`、`version: 2`），支持鼠标视线追踪、眨眼、2.5D 歪头、拖拽四肢/尾巴物理摆动、招牌捧腹大笑 / 眯眼双犬牙哈气表情，默认关闭鼠标交互提示气泡，仅保留任务完成与出错提示。
 
 人物包已内嵌专属 `persona` 和互动台词。Python v0.7.3 支持导入这些动画及彩蛋；人设生效需要支持悬浮小助手 `persona` 字段的新版客户端（当前 `main` 已支持）。
 
@@ -74,7 +78,7 @@ BanG Dream! 人物包 `1.0.1` 将工作状态更新为在实体笔记本电脑�
 2. 在 Umeko 中打开 **设置 → Agent → 插件管理 → 桌面小宠物**。
 3. 点击导入形象，选择 ZIP，再选中已导入的宠物。
 
-资源使用 `format: umeko-pet`、`version: 1`，ZIP 根目录包含 `pet.json`、许可说明和对应的 GIF/WebP；不含代码或远程依赖。每人一份 ZIP，可直接导入。每个包的校验值见 [SHA256SUMS](dist/SHA256SUMS)。重复导入相同 id 会被宿主拒绝；升级前可先删除旧的自定义形象。
+资源使用 `format: umeko-pet`（`version: 1` 为 GIF/WebP 帧动画，`version: 2` 为 Live2D/2.5D 实时交互骨骼），ZIP 内仅包含 `pet.json`、许可说明及声明的图像/骨骼数据文件；不含代码或远程依赖。每人一份 ZIP，可直接导入。每个包的校验值见 [SHA256SUMS](dist/SHA256SUMS)。重复导入相同 id 会被宿主拒绝；升级前可先删除旧的自定义形象。
 
 ## 预览与重新打包
 

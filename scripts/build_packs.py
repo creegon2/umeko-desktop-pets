@@ -22,15 +22,27 @@ def build_pack(manifest_path: Path):
     relative_folder = folder.relative_to(ROOT / "pets")
     category = relative_folder.parts[0]
     pet = json.loads(manifest_path.read_text(encoding="utf-8"))
-    names = set(pet["states"].values())
-    if pet.get("rareIdle"):
-        names.add(pet["rareIdle"]["image"])
+    is_live = pet.get("version") == 2 and isinstance(pet.get("live"), dict)
+
     files = {"pet.json": manifest_path.read_bytes(), "LICENSE.txt": (folder / "LICENSE.txt").read_bytes()}
-    for name in names:
-        path = folder / name
-        if name in files or path.is_symlink() or path.resolve().parent != folder.resolve():
-            raise ValueError(f"Expected a local flat animation file: {path}")
-        files[name] = path.read_bytes()
+    if is_live:
+        for key in ("rig", "atlas", "hit", "faces"):
+            rel = pet["live"].get(key)
+            if not rel:
+                continue
+            path = folder / rel
+            if rel in files or path.is_symlink() or not path.resolve().is_relative_to(folder.resolve()):
+                raise ValueError(f"Expected a local live2d data file: {path}")
+            files[rel] = path.read_bytes()
+    else:
+        names = set(pet["states"].values())
+        if pet.get("rareIdle"):
+            names.add(pet["rareIdle"]["image"])
+        for name in names:
+            path = folder / name
+            if name in files or path.is_symlink() or path.resolve().parent != folder.resolve():
+                raise ValueError(f"Expected a local flat animation file: {path}")
+            files[name] = path.read_bytes()
 
     # Animal download and preview filenames use their folder slugs.
     slug = folder.name if category == "animals" else pet["id"]
@@ -46,18 +58,26 @@ def build_pack(manifest_path: Path):
 
     preview = ROOT / "preview" / (Path(folder.name) if category == "animals" else relative_folder).with_suffix(".png")
     preview.parent.mkdir(parents=True, exist_ok=True)
-    animation = folder / pet["states"]["idle"]
-    with Image.open(animation) as image:
-        image.convert("RGBA").save(preview)
+    if is_live:
+        if not preview.is_file():
+            raise FileNotFoundError(f"Missing rendered Live2D preview image: {preview}")
+        animation_rel = preview.relative_to(ROOT).as_posix()
+    else:
+        animation = folder / pet["states"]["idle"]
+        with Image.open(animation) as image:
+            image.convert("RGBA").save(preview)
+        animation_rel = animation.relative_to(ROOT).as_posix()
 
     record = {"id": pet["id"], "name": pet["name"], "englishName": pet["englishName"], "category": category}
     if "collection" in pet:
         record["collection"] = pet["collection"]
+    if is_live:
+        record["format"] = "live2d"
     record.update({
         "version": pet["packVersion"], "description": pet["description"],
         "manifest": manifest_path.relative_to(ROOT).as_posix(),
         "preview": preview.relative_to(ROOT).as_posix(),
-        "animation": animation.relative_to(ROOT).as_posix(),
+        "animation": animation_rel,
         "download": output.relative_to(ROOT).as_posix(),
         "bytes": output.stat().st_size,
         "sha256": hashlib.sha256(output.read_bytes()).hexdigest(),

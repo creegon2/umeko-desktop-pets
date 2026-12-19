@@ -48,12 +48,15 @@ async function loadPets(){
     const response=await fetch('../'+pet.manifest);if(!response.ok)throw new Error('无法读取形象');
     const manifest=await response.json();
     const folder='../'+pet.manifest.substring(0,pet.manifest.lastIndexOf('/')+1);
-    const animations={...manifest.states};if(manifest.rareIdle)animations['idle-rare']=manifest.rareIdle.image;
-    const meta=manifest.images[manifest.states.idle];
+    const isLive=manifest.version===2&&manifest.live;
+    const animations=isLive?{}:{...manifest.states};if(!isLive&&manifest.rareIdle)animations['idle-rare']=manifest.rareIdle.image;
+    const meta=isLive?null:manifest.images[manifest.states.idle];
     const card=document.createElement('article');card.className='pet';card.dataset.pet=pet.id;card.dataset.category=pet.category;card.dataset.collection=pet.collection||'';
-    card.innerHTML=`<div class="stage"><span class="state">待机 / IDLE</span><img loading="lazy" alt="${escape(pet.name)}待机动画"></div><div class="info"><div class="names"><h2>${escape(pet.name)}</h2><span class="code">${escape(pet.id)}</span></div><p class="en">${escape(pet.englishName)}</p><p class="desc">${escape(pet.description)}</p><div class="actions" aria-label="${escape(pet.name)}动作">${Object.keys(animations).map(key=>`<button data-state="${key}" aria-pressed="${key==='idle'}">${labels[key]}</button>`).join('')}</div><div class="download"><div class="spec">${meta.width} × ${meta.height} · 透明循环动画<br>ZIP · ${(pet.bytes/1048576).toFixed(2)} MiB · v${escape(pet.version)}</div><a download href="../${escape(pet.download)}">下载宠物包 ↓</a></div></div>`;
-    const img=card.querySelector('img');img.dataset.animation=folder+animations.idle;img.dataset.preview='../'+pet.preview;
-    card.querySelector('.actions').addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;const state=button.dataset.state;img.dataset.animation=folder+animations[state];img.src=img.dataset.animation;img.alt=pet.name+labels[state]+'动画';card.querySelector('.state').textContent=labels[state]+' / '+state.toUpperCase();for(const item of card.querySelectorAll('[data-state]'))item.setAttribute('aria-pressed',String(item===button));});
+    const specLine=isLive?'Live2D / 2.5D · 实时交互骨骼':`${meta.width} × ${meta.height} · 透明循环动画`;
+    const actionsHtml=isLive?'<button data-state="live" aria-pressed="true">Live2D 2.0 实时交互</button>':Object.keys(animations).map(key=>`<button data-state="${key}" aria-pressed="${key==='idle'}">${labels[key]}</button>`).join('');
+    card.innerHTML=`<div class="stage"><span class="state">${isLive?'LIVE2D / 2.0':'待机 / IDLE'}</span><img loading="lazy" alt="${escape(pet.name)}预览"></div><div class="info"><div class="names"><h2>${escape(pet.name)}</h2><span class="code">${escape(pet.id)}</span></div><p class="en">${escape(pet.englishName)}</p><p class="desc">${escape(pet.description)}</p><div class="actions" aria-label="${escape(pet.name)}动作">${actionsHtml}</div><div class="download"><div class="spec">${specLine}<br>ZIP · ${(pet.bytes/1048576).toFixed(2)} MiB · v${escape(pet.version)}</div><a download href="../${escape(pet.download)}">下载宠物包 ↓</a></div></div>`;
+    const img=card.querySelector('img');img.dataset.animation=isLive?'../'+pet.preview:folder+animations.idle;img.dataset.preview='../'+pet.preview;
+    if(!isLive)card.querySelector('.actions').addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;const state=button.dataset.state;img.dataset.animation=folder+animations[state];img.src=img.dataset.animation;img.alt=pet.name+labels[state]+'动画';card.querySelector('.state').textContent=labels[state]+' / '+state.toUpperCase();for(const item of card.querySelectorAll('[data-state]'))item.setAttribute('aria-pressed',String(item===button));});
     root.append(card);filterCards();
   }
 }
