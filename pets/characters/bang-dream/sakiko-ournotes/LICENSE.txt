@@ -1,0 +1,7 @@
+BanG Dream! character fan-art desktop-pet assets
+
+Han Li contributed the original 2D fan animations and synthesized Ogg/Opus voice clips in this pack for non-commercial use only. This is an unofficial fan creation.
+
+Character names, underlying designs and franchise rights remain with their respective rights holders. This notice does not grant rights in the underlying franchise or imply official endorsement.
+
+The repository MIT license covers its original tooling and separately identified original resources. It does not relicense this pack or third-party character rights.

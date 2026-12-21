@@ -1,0 +1,125 @@
+{
+  "format": "umeko-pet",
+  "version": 1,
+  "id": "sakiko-ournotes",
+  "name": "丰川祥子（语音版）",
+  "states": {
+    "idle": "idle.webp",
+    "thinking": "thinking.webp",
+    "working": "working.webp",
+    "waiting": "waiting.webp",
+    "done": "done.webp",
+    "error": "error.webp"
+  },
+  "rareIdle": {
+    "image": "idle-rare.webp",
+    "title": "月光下的坦率",
+    "line": "……别误会，我只是恰好得空，才一直守在这里陪着你的。"
+  },
+  "dialogue": {
+    "tap": [
+      "嗯？找我有什么事吗？",
+      "别戳脸颊，仪态都要崩了。",
+      "……你以为我的脸颊是什么软乎乎的玩具吗？",
+      "请适可而止！",
+      "……你还没玩够吗？",
+      "……你就这么喜欢欺负我吗……"
+    ],
+    "hover": [
+      "……突然摸头，真是失礼。不过……这次就算了。",
+      "……这样摸着，倒也……不算讨厌。",
+      "再多摸一会儿的话，发带真的会歪掉的……",
+      "嗯……真的只能再摸一小会儿哦？",
+      "头发弄乱了，待会儿可要你负责替我理好。"
+    ],
+    "drag": [
+      "换个位置继续看着你吧。"
+    ],
+    "done": [
+      "任务顺利完成了。做得真漂亮呢。",
+      "已经圆满收工了，请验收吧。",
+      "告一段落了呢。辛苦你了，接下来也保持这个节奏吧。",
+      "毫无纰漏，正是我所期望的完美结果。",
+      "全部搞定了！要不要顺便喝杯红茶喘口气？"
+    ],
+    "error": [
+      "不好，出现错误了！请立刻确认一下。",
+      "等等，这里出了点状况，我们赶紧看看。",
+      "意料之外的故障呢……别慌，我陪你一起查。",
+      "抱歉，这一步卡住了，麻烦你过目一下详情。",
+      "节奏走音了……这里必须马上修正才行。"
+    ]
+  },
+  "images": {
+    "idle.webp": {
+      "width": 480,
+      "height": 560,
+      "frames": 64,
+      "animated": true,
+      "contentTop": 0
+    },
+    "thinking.webp": {
+      "width": 480,
+      "height": 560,
+      "frames": 64,
+      "animated": true,
+      "contentTop": 0
+    },
+    "working.webp": {
+      "width": 480,
+      "height": 560,
+      "frames": 64,
+      "animated": true,
+      "contentTop": 0
+    },
+    "waiting.webp": {
+      "width": 480,
+      "height": 560,
+      "frames": 64,
+      "animated": true,
+      "contentTop": 0
+    },
+    "done.webp": {
+      "width": 480,
+      "height": 560,
+      "frames": 64,
+      "animated": true,
+      "contentTop": 0
+    },
+    "error.webp": {
+      "width": 480,
+      "height": 560,
+      "frames": 64,
+      "animated": true,
+      "contentTop": 0
+    },
+    "idle-rare.webp": {
+      "width": 480,
+      "height": 560,
+      "frames": 64,
+      "animated": true,
+      "contentTop": 0
+    }
+  },
+  "voice": {
+    "format": "umeko-pet-voice",
+    "version": 1,
+    "manifest": "voice/manifest.json",
+    "fallback": "default"
+  },
+  "englishName": "Sakiko Togawa (Voice)",
+  "packVersion": "1.0.0",
+  "collection": "bang-dream",
+  "franchise": "BanG Dream! Ave Mujica",
+  "author": "Han Li",
+  "license": "See LICENSE.txt; self-crafted fan model and synthesized voice assets for non-commercial use; third-party character rights retained",
+  "description": "附带 88 句 Ogg/Opus 语音包的丰川祥子桌面伴侣；七组透明 WebP 动作动画，导入后即可启用角色语音。",
+  "tags": [
+    "BanG Dream!",
+    "Ave Mujica",
+    "丰川祥子",
+    "大祥老师",
+    "语音包",
+    "动漫"
+  ]
+}

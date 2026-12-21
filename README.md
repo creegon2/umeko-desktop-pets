@@ -19,10 +19,13 @@
 | 宠物 | 预览 | 下载 |
 | --- | --- | --- |
 | 丰川祥子 / Sakiko Togawa | ![丰川祥子](preview/characters/bang-dream/sakiko-togawa.png) | [祥子 ZIP](dist/characters/bang-dream/umeko-pet-sakiko-togawa-1.0.1.zip) |
+| 丰川祥子（语音版） / Sakiko Togawa (Voice) | ![祥子语音版](preview/characters/bang-dream/sakiko-ournotes.png) | [祥子语音版 ZIP](dist/characters/bang-dream/umeko-pet-sakiko-ournotes-1.0.0.zip) |
 | 若叶睦 / Mutsumi Wakaba | ![若叶睦](preview/characters/bang-dream/mutsumi-wakaba.png) | [睦 ZIP](dist/characters/bang-dream/umeko-pet-mutsumi-wakaba-1.0.1.zip) |
 | 薇欧拉 / Viola | ![薇欧拉](preview/characters/bang-dream/viola.png) | [薇欧拉 ZIP](dist/characters/bang-dream/umeko-pet-viola-1.0.1.zip) |
 
-三人各含六种常规状态及一段稀有待机，共 21 段 **512×512 透明循环 GIF**。动画来自独立 H3 原生视频生成后的绿幕/洋红幕抠像，打包时逐字节保留交付 GIF，不从单张静图制造动作。角色资源位于 `pets/characters/bang-dream/`，美术出处、实际生成提示词和人设依据见 [人物说明](pets/characters/README.md)。
+语音版 `sakiko-ournotes` 独立于原版，可同时安装。它包含七段 480×560 透明循环 WebP 动画和 88 句合成语音（Ogg/Opus）。
+
+原版三人各含六种常规状态及一段稀有待机，共 21 段 **512×512 透明循环 GIF**。动画来自独立 H3 原生视频生成后的绿幕/洋红幕抠像，打包时逐字节保留交付 GIF，不从单张静图制造动作。角色资源位于 `pets/characters/bang-dream/`，美术出处、实际生成提示词和人设依据见 [人物说明](pets/characters/README.md)。
 
 BanG Dream! 人物包 `1.0.1` 将工作状态更新为在实体笔记本电脑上打字，电脑与小桌贯穿整个循环。其余动作与人设保留。
 
@@ -70,7 +73,7 @@ BanG Dream! 人物包 `1.0.1` 将工作状态更新为在实体笔记本电脑�
 
 奶蛙 Live2D（`2.0.0`）与圆头耄耋 Live2D（`2.0.0`）采用 Umeko Desktop 2.0 实时交互骨骼格式（`format: umeko-pet`、`version: 2`），支持鼠标视线追踪、眨眼、2.5D 歪头、拖拽四肢/尾巴物理摆动、招牌捧腹大笑 / 眯眼双犬牙哈气表情，默认关闭鼠标交互提示气泡，仅保留任务完成与出错提示。
 
-人物包已内嵌专属 `persona` 和互动台词。Python v0.7.3 支持导入这些动画及彩蛋；人设生效需要支持悬浮小助手 `persona` 字段的新版客户端（当前 `main` 已支持）。
+部分人物包已内嵌专属 `persona` 和互动台词。Python v0.7.3 支持导入这些动画及彩蛋；人设生效需要支持悬浮小助手 `persona` 字段的新版客户端（当前 `main` 已支持）。
 
 ## 导入
 
@@ -78,7 +81,7 @@ BanG Dream! 人物包 `1.0.1` 将工作状态更新为在实体笔记本电脑�
 2. 在 Umeko 中打开 **设置 → Agent → 插件管理 → 桌面小宠物**。
 3. 点击导入形象，选择 ZIP，再选中已导入的宠物。
 
-资源使用 `format: umeko-pet`（`version: 1` 为 GIF/WebP 帧动画，`version: 2` 为 Live2D/2.5D 实时交互骨骼），ZIP 内仅包含 `pet.json`、许可说明及声明的图像/骨骼数据文件；不含代码或远程依赖。每人一份 ZIP，可直接导入。每个包的校验值见 [SHA256SUMS](dist/SHA256SUMS)。重复导入相同 id 会被宿主拒绝；升级前可先删除旧的自定义形象。
+资源使用 `format: umeko-pet`（`version: 1` 为 GIF/WebP 帧动画，`version: 2` 为 Live2D/2.5D 实时交互骨骼），ZIP 内仅包含 `pet.json`、许可说明及声明的图像、骨骼或语音数据，不含脚本或远程依赖。帧动画包可通过 `voice` 声明 `umeko-pet-voice` v1，包含语音清单（如 `voice/manifest.json`）及相对清单路径列出的 `.ogg` 或 `.wav` 文件。每个版本一份 ZIP，可直接导入。每个包的校验值见 [SHA256SUMS](dist/SHA256SUMS)。重复导入相同 id 会被宿主拒绝；升级前可先删除旧的自定义形象。
 
 ## 预览与重新打包
 
@@ -90,7 +93,7 @@ python scripts/build_packs.py
 python -m http.server 43465 --bind 127.0.0.1
 ```
 
-打包脚本从各包的 `pet.json` 读取动画并原样写入 ZIP。只重打包人物时使用 `python scripts/build_packs.py --characters-only`。预览页提供 ONIMAI 等作品分类、状态切换和浅深背景。
+打包脚本从各包的 `pet.json` 读取动画并原样写入 ZIP。仅更新指定宠物可用 `python scripts/build_packs.py --pet-id sakiko-ournotes`，可重复传入 `--pet-id`。只重打包人物时使用 `python scripts/build_packs.py --characters-only`。预览页提供 ONIMAI 等作品分类、状态切换和浅深背景。
 
 生成后用准备好 PySide6 的 Umeko Python 环境验证：
 
@@ -98,7 +101,7 @@ python -m http.server 43465 --bind 127.0.0.1
 python scripts/validate_packs.py --desktop-source /path/to/umeko-desktop
 ```
 
-验证会调用宿主原有的 `import_pack` 和 `QImageReader`，真实解压到临时目录，检查全部动画帧、透明度、循环与格式限制；不会修改用户的形象库。
+验证语音包需要支持语音导入的客户端源码及可用的原生 Opus 解码器。可追加 `--pet-id sakiko-ournotes` 单独验证。验证会调用宿主原有的 `import_pack` 和 `QImageReader`，真实解压到临时目录，检查全部动画帧、透明度、循环与格式限制；不会修改用户的形象库。
 
 `art/animals/*/atlas.png` 保存旧版原画，当前 H3 动画的制作记录在对应的 `h3/` 目录。资源出处见[美术说明](art/README.md)，分类和下载信息见 `catalog.json`。
 

@@ -9,6 +9,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from voice_files import relative_name, voice_names
+
 ROOT = Path(__file__).resolve().parents[1]
 
 REPOSITORY_META = {
@@ -62,29 +64,54 @@ def infer_category(legacy_category: str, collection: str, pet: dict) -> str:
 def build_pack(manifest_path: Path, previous_by_id: dict[str, dict]):
     folder = manifest_path.parent
     relative_folder = folder.relative_to(ROOT / "pets")
+    if folder.resolve() != folder or manifest_path.is_symlink():
+        raise ValueError(f"Linked pack directory or manifest: {manifest_path}")
     legacy_category = relative_folder.parts[0]
     pet = json.loads(manifest_path.read_text(encoding="utf-8"))
     is_live = pet.get("version") == 2 and isinstance(pet.get("live"), dict)
 
-    files = {"pet.json": manifest_path.read_bytes(), "LICENSE.txt": (folder / "LICENSE.txt").read_bytes()}
+    files = {}
+    seen = set()
+    total = 0
+
+    def add(name):
+        nonlocal total
+        path = folder
+        for part in name.split("/"):
+            path = path / part
+            if path.is_symlink() or getattr(path, "is_junction", lambda: False)():
+                raise ValueError(f"Linked pack path: {name}")
+        if (not path.is_file() or not path.resolve().is_relative_to(folder.resolve())
+                or name.casefold() in seen):
+            raise ValueError(f"Invalid or duplicate pack file: {name}")
+        total += path.stat().st_size
+        if len(files) >= 256 or total > 128 * 1024**2:
+            raise ValueError("Pack exceeds 256 files or 128 MiB")
+        seen.add(name.casefold())
+        files[name] = path.read_bytes()
+        return files[name]
+
+    add("pet.json")
+    add("LICENSE.txt")
     if is_live:
+        if "voice" in pet:
+            raise ValueError("Voice packaging requires a v1 frame pack")
         for key in ("rig", "atlas", "hit", "faces"):
             rel = pet["live"].get(key)
-            if not rel:
-                continue
-            path = folder / rel
-            if rel in files or path.is_symlink() or not path.resolve().is_relative_to(folder.resolve()):
-                raise ValueError(f"Expected a local live2d data file: {path}")
-            files[rel] = path.read_bytes()
+            if rel:
+                add(relative_name(rel, {".json", ".png", ".webp"}))
     else:
         names = set(pet["states"].values())
         if pet.get("rareIdle"):
             names.add(pet["rareIdle"]["image"])
         for name in names:
-            path = folder / name
-            if name in files or path.is_symlink() or path.resolve().parent != folder.resolve():
-                raise ValueError(f"Expected a local flat animation file: {path}")
-            files[name] = path.read_bytes()
+            if "/" in name:
+                raise ValueError(f"Expected a flat animation file: {name}")
+            add(relative_name(name, {".gif", ".webp", ".png"}))
+        if "voice" in pet:
+            declared = voice_names(pet["voice"], lambda name: json.loads(add(name)))
+            for name in declared[1:]:
+                add(name)
 
     # Animal download and preview filenames use their folder slugs.
     slug = folder.name if legacy_category == "animals" else pet["id"]
@@ -192,12 +219,43 @@ def build_character_pack(manifest_path: Path):
     return record
 
 
+def update_selected(catalog, previous_by_id, selected):
+    paths = {}
+    for path in sorted((ROOT / "pets").rglob("pet.json")):
+        pet_id = json.loads(path.read_bytes())["id"]
+        if pet_id in selected:
+            if pet_id in paths:
+                raise ValueError(f"Duplicate pet ID: {pet_id}")
+            paths[pet_id] = path
+    if selected - paths.keys():
+        raise ValueError(f"Unknown pets: {sorted(selected - paths.keys())}")
+
+    sums = ROOT / "dist/SHA256SUMS"
+    lines = sums.read_text(encoding="utf-8").splitlines(keepends=True)
+    for pet_id, path in paths.items():
+        entry = build_pack(path, previous_by_id)
+        old = previous_by_id.get(pet_id)
+        if old:
+            old_name = old["download"].removeprefix("dist/")
+            lines = [line for line in lines if line[66:].rstrip() != old_name]
+        previous_by_id[pet_id] = entry
+        lines.append(f"{entry['sha256']}  {entry['download'].removeprefix('dist/')}\n")
+    catalog["pets"] = list(previous_by_id.values())
+    write_json(ROOT / "catalog.json", catalog)
+    sums.write_text("".join(lines), encoding="utf-8", newline="\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--characters-only", action="store_true", help="Keep existing animal exports unchanged")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--pet-id", action="append", help="Build only this pet (repeatable)")
+    selection.add_argument("--characters-only", action="store_true", help="Keep existing animal exports unchanged")
     args = parser.parse_args()
     previous = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
     previous_by_id = {entry["id"]: entry for entry in previous.get("pets", [])}
+    if args.pet_id:
+        update_selected(previous, previous_by_id, set(args.pet_id))
+        return
     if args.characters_only:
         entries = [entry for entry in previous.get("pets", []) if entry.get("legacyCategory", entry["category"]) != "characters"]
     else:

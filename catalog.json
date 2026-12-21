@@ -561,6 +561,33 @@
       "download": "dist/characters/whale-girl/umeko-pet-whale-girl-v1-1.0.0.zip",
       "bytes": 19138839,
       "sha256": "4a5b0e3668aec2907866c446d72018ed97c43726d0b9711a3f10fef365c59426"
+    },
+    {
+      "id": "sakiko-ournotes",
+      "kind": "pet",
+      "name": "丰川祥子（语音版）",
+      "englishName": "Sakiko Togawa (Voice)",
+      "category": "anime",
+      "legacyCategory": "characters",
+      "collection": "bang-dream",
+      "skinFormat": "v1",
+      "format": "frames",
+      "tags": [
+        "BanG Dream!",
+        "Ave Mujica",
+        "丰川祥子",
+        "大祥老师",
+        "语音包",
+        "动漫"
+      ],
+      "version": "1.0.0",
+      "description": "附带 88 句 Ogg/Opus 语音包的丰川祥子桌面伴侣；七组透明 WebP 动作动画，导入后即可启用角色语音。",
+      "manifest": "pets/characters/bang-dream/sakiko-ournotes/pet.json",
+      "preview": "preview/characters/bang-dream/sakiko-ournotes.png",
+      "animation": "pets/characters/bang-dream/sakiko-ournotes/idle.webp",
+      "download": "dist/characters/bang-dream/umeko-pet-sakiko-ournotes-1.0.0.zip",
+      "bytes": 76180753,
+      "sha256": "b03366356e569215058fd88d9732d18ded6933873d3eee0be4a4bd6b61baef2b"
     }
   ],
   "mainCharacters": []
